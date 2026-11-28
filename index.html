@@ -1,0 +1,1259 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mãe Ophelia 2027</title>
+
+<meta name="theme-color" content="#7772A8">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='110' fill='%237772A8'/%3E%3Crect x='105' y='112' width='302' height='300' rx='34' fill='white'/%3E%3Cpath d='M105 150 Q105 112 143 112 H369 Q407 112 407 150 V190 H105Z' fill='%23514B80'/%3E%3Cpath d='M175 85 V145 M337 85 V145' stroke='white' stroke-width='22' stroke-linecap='round'/%3E%3Ctext x='256' y='310' font-family='Arial,sans-serif' font-size='92' font-weight='bold' text-anchor='middle' fill='%23514B80'%3E27%3C/text%3E%3Cpath d='M175 350 H337' stroke='%23B9AED5' stroke-width='13' stroke-linecap='round'/%3E%3C/svg%3E">
+
+<style>
+:root {
+  --lilas: #7772A8;
+  --lilas-escuro: #514B80;
+  --fundo: #F7F6F9;
+  --borda: #E5E1EB;
+  --texto: #393744;
+  --suave: #898694;
+  --vivre: #E9DDF8;
+  --vivre-texto: #65458B;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  padding: 12px;
+  background: var(--fundo);
+  color: var(--texto);
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+.container {
+  max-width: 1500px;
+  margin: 12px auto;
+}
+
+.topo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+
+.marca h1 {
+  margin: 0;
+  color: var(--lilas-escuro);
+  font-size: 25px;
+  font-weight: 700;
+}
+
+.marca p {
+  margin: 5px 0 0;
+  color: var(--suave);
+  font-size: 13px;
+}
+
+.acesso {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 8px;
+  color: var(--suave);
+  font-size: 12px;
+}
+.botao-acesso {
+  border: 0;
+  border-radius: 7px;
+  padding: 9px 13px;
+  color: white;
+  background: var(--lilas);
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.botao-acesso:hover { background: var(--lilas-escuro); }
+.botao-acesso.secundario {
+  color: #625E6D;
+  background: #EEECEF;
+}
+
+.navegacao {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.navegacao button {
+  border: 1px solid var(--borda);
+  background: white;
+  color: var(--lilas-escuro);
+  border-radius: 8px;
+  padding: 8px 13px;
+  font-size: 17px;
+  cursor: pointer;
+}
+
+.navegacao button:hover {
+  background: #EEEAF5;
+}
+
+#mesAno {
+  color: var(--lilas-escuro);
+  font-size: 20px;
+  font-weight: 700;
+  text-align: center;
+}
+
+#calendario {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 4px;
+}
+
+.dia-semana {
+  padding: 8px 4px;
+  text-align: center;
+  font-size: 12px;
+  font-weight: 700;
+  color: #6D6879;
+  background: #EEEAF3;
+  border-radius: 6px;
+}
+
+.dia {
+  min-width: 0;
+  min-height: 78px;
+  padding: 6px 5px;
+  background: #FFFFFF;
+  border: 1px solid var(--borda);
+  border-radius: 7px;
+  cursor: pointer;
+  overflow: hidden;
+}
+
+.dia:hover {
+  border-color: #A49CC5;
+  background: #FCFBFE;
+}
+
+.dia.fim-semana {
+  background: #F1EFF5;
+}
+
+.dia.fora-mes {
+  background: #F2F1F4;
+  opacity: .58;
+}
+
+.dia.hoje {
+  border: 2px solid var(--lilas);
+}
+
+.conteudo-dia {
+  display: grid;
+  grid-template-columns: 25px minmax(0, 1fr);
+  gap: 4px;
+  height: 100%;
+}
+
+.numero {
+  color: #555160;
+  font-size: 16px;
+  font-weight: 700;
+  text-align: left;
+  padding-top: 1px;
+}
+
+.fora-mes .numero {
+  color: #A6A2AD;
+}
+
+.lista-dia {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 3px;
+  padding-top: 1px;
+}
+
+.compromisso {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  padding: 3px 4px;
+  border: 0;
+  border-radius: 4px;
+  text-align: left;
+  cursor: pointer;
+  overflow: hidden;
+  line-height: 1.2;
+}
+
+.compromisso:hover {
+  filter: brightness(.96);
+  outline: 1px solid currentColor;
+}
+
+.hora {
+  display: block;
+  font-size: 10px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.nome {
+  display: block;
+  font-size: 10px;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.especialidade {
+  display: block;
+  font-size: 9px;
+  opacity: .88;
+  overflow-wrap: anywhere;
+}
+
+.mais {
+  border: 0;
+  background: transparent;
+  color: var(--lilas-escuro);
+  font-size: 10px;
+  font-weight: 700;
+  text-align: left;
+  padding: 2px 3px;
+  cursor: pointer;
+}
+
+.mais:hover {
+  text-decoration: underline;
+}
+
+.marcacao-feriado,
+.marcacao-ponto {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  padding: 3px 4px;
+  border-radius: 4px;
+  font-size: 9px;
+  font-weight: 700;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+
+.marcacao-feriado {
+  background: #EEE9F7;
+  color: #62517F;
+  border-left: 3px solid #9585B8;
+}
+
+.marcacao-ponto {
+  background: #F0EFEB;
+  color: #6D685B;
+  border-left: 3px solid #B8B1A0;
+}
+
+.cor-rogeria { background: #DCEEDC; color: #315D36; }
+.cor-juliana { background: #DCE9F8; color: #315780; }
+.cor-adriana { background: #F6DFE8; color: #85445F; }
+.cor-kado { background: #F5EACB; color: #765D20; }
+.cor-lais { background: #D8EFEC; color: #28645D; }
+.cor-neusa { background: #F8E1D8; color: #854B37; }
+.cor-debora { background: #F6E5D2; color: #80552C; }
+.cor-exames { background: #E1E8EE; color: #435B70; }
+.cor-consulta { background: #E8E2F3; color: #5B4D7B; }
+.cor-vivre { background: var(--vivre); color: var(--vivre-texto); }
+.cor-outros { background: #E9E9EC; color: #55545F; }
+
+.rodape {
+  text-align: center;
+  margin: 14px 0 4px;
+  color: #9995A1;
+  font-size: 11px;
+}
+
+.fundo-modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  background: rgba(35, 31, 48, .42);
+  align-items: center;
+  justify-content: center;
+  padding: 14px;
+}
+
+.fundo-modal.aberto {
+  display: flex;
+}
+
+.modal {
+  width: 100%;
+  max-width: 430px;
+  max-height: 90vh;
+  overflow-y: auto;
+  background: white;
+  border-radius: 13px;
+  padding: 20px;
+  box-shadow: 0 12px 40px rgba(0,0,0,.18);
+}
+
+.modal h2 {
+  margin: 0 0 5px;
+  color: var(--lilas-escuro);
+  font-size: 20px;
+}
+
+.subtitulo-modal {
+  margin: 0 0 16px;
+  color: var(--suave);
+  font-size: 13px;
+}
+
+.campo {
+  margin-bottom: 12px;
+}
+
+.campo label {
+  display: block;
+  margin-bottom: 5px;
+  color: #5C5867;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.campo input,
+.campo select,
+.campo textarea {
+  width: 100%;
+  border: 1px solid #DCD8E3;
+  border-radius: 7px;
+  padding: 10px;
+  color: var(--texto);
+  background: #FFF;
+  font-family: inherit;
+  font-size: 14px;
+}
+
+.campo textarea {
+  min-height: 68px;
+  resize: vertical;
+}
+
+.botoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 17px;
+}
+
+.botao {
+  flex: 1;
+  min-width: 90px;
+  border: 0;
+  border-radius: 7px;
+  padding: 11px 12px;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.botao-salvar {
+  color: white;
+  background: var(--lilas);
+}
+
+.botao-salvar:hover {
+  background: var(--lilas-escuro);
+}
+
+.botao-cancelar {
+  color: #625E6D;
+  background: #EEECEF;
+}
+
+.botao-excluir {
+  color: #9B3434;
+  background: #F8E5E5;
+}
+
+.botao:disabled {
+  opacity: .55;
+  cursor: wait;
+}
+
+.lista-completa {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.item-completo {
+  width: 100%;
+  border: 0;
+  border-radius: 8px;
+  padding: 10px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.item-completo strong {
+  display: block;
+  font-size: 13px;
+  margin-bottom: 3px;
+}
+
+.item-completo span {
+  display: block;
+  font-size: 12px;
+}
+
+.aviso {
+  margin-top: 10px;
+  min-height: 18px;
+  color: #9B3434;
+  font-size: 12px;
+}
+
+.confirmacao-texto {
+  color: #5F5A68;
+  font-size: 14px;
+  line-height: 1.5;
+  margin: 14px 0;
+}
+
+.carregando {
+  padding: 30px 10px;
+  text-align: center;
+  color: var(--suave);
+  font-size: 14px;
+}
+
+@media (max-width: 600px) {
+  body { padding: 8px; }
+
+  .container { margin: 6px auto; }
+
+  .topo {
+    align-items: flex-start;
+    flex-direction: column;
+    margin-bottom: 12px;
+  }
+
+  .acesso {
+    width: 100%;
+    justify-content: flex-start;
+  }
+
+  .marca h1 { font-size: 22px; }
+
+  #mesAno { font-size: 17px; }
+
+  .navegacao button {
+    padding: 7px 11px;
+  }
+
+  #calendario { gap: 3px; }
+
+  .dia-semana {
+    padding: 7px 2px;
+    font-size: 11px;
+  }
+
+  .dia {
+    min-height: 83px;
+    padding: 5px 3px;
+    border-radius: 5px;
+  }
+
+  .conteudo-dia {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+  }
+
+  .numero {
+    font-size: 16px;
+    line-height: 18px;
+  }
+
+  .lista-dia { gap: 3px; }
+
+  .compromisso { padding: 3px; }
+
+  .hora { font-size: 9px; }
+  .nome { font-size: 9px; }
+  .especialidade { font-size: 8px; }
+  .mais { font-size: 9px; padding: 2px; }
+
+  .marcacao-feriado,
+  .marcacao-ponto {
+    font-size: 8px;
+    padding: 3px 2px;
+  }
+
+  .modal { padding: 17px; }
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+  <header class="topo">
+    <div class="marca">
+      <h1>Mãe Ophelia</h1>
+      <p>Agenda de cuidados e compromissos · 2027</p>
+    </div>
+    <div class="acesso">
+      <span id="estadoAcesso">Entre para acessar sua agenda</span>
+      <button type="button" id="entrarGoogle" class="botao-acesso">Entrar com Google</button>
+      <button type="button" id="sairGoogle" class="botao-acesso secundario" style="display:none">Sair</button>
+    </div>
+  </header>
+
+  <nav class="navegacao">
+    <button type="button" onclick="mudarMes(-1)" aria-label="Mês anterior">‹</button>
+    <div id="mesAno">Janeiro 2027</div>
+    <button type="button" onclick="mudarMes(1)" aria-label="Próximo mês">›</button>
+  </nav>
+
+  <div id="calendario">
+    <div class="carregando">Carregando calendário...</div>
+  </div>
+
+  <footer class="rodape">Calendário Mãe Ophelia · 2027</footer>
+</div>
+
+<div class="fundo-modal" id="modalEvento">
+  <div class="modal">
+    <h2 id="tituloModal">Novo compromisso</h2>
+    <p class="subtitulo-modal" id="dataModal"></p>
+
+    <form id="formEvento" onsubmit="salvarFormulario(event)">
+      <div class="campo">
+        <label for="profissional">Profissional / atividade</label>
+        <select id="profissional" required>
+          <option value="">Selecione...</option>
+          <option value="Rogéria — Endocrinologista">Rogéria — Endocrinologista</option>
+          <option value="Juliana — Cardiologista">Juliana — Cardiologista</option>
+          <option value="Adriana — Neurologista">Adriana — Neurologista</option>
+          <option value="Kado — Aparelhos auditivos">Kado — Aparelhos auditivos</option>
+          <option value="Laís — Fisioterapia">Laís — Fisioterapia</option>
+          <option value="Neusa — Diarista">Neusa — Diarista</option>
+          <option value="Débora — Manicure">Débora — Manicure</option>
+          <option value="Exames">Exames</option>
+          <option value="Consulta médica">Consulta médica</option>
+          <option value="Vivrê">Vivrê — Day Care</option>
+          <option value="Outros">Outros</option>
+        </select>
+      </div>
+
+      <div class="campo">
+        <label for="dataEvento">Data</label>
+        <input type="date" id="dataEvento" min="2027-01-01" max="2027-12-31" required>
+      </div>
+
+      <div class="campo">
+        <label for="horaEvento">Horário</label>
+        <input type="time" id="horaEvento" required>
+      </div>
+
+      <div class="campo">
+        <label for="observacoes">Observações</label>
+        <textarea id="observacoes" placeholder="Informações adicionais (opcional)"></textarea>
+      </div>
+
+      <div class="aviso" id="avisoEvento"></div>
+
+      <div class="botoes">
+        <button type="button" class="botao botao-cancelar" onclick="fecharModal('modalEvento')">Fechar</button>
+        <button type="button" id="botaoExcluir" class="botao botao-excluir" style="display:none" onclick="pedirExclusao()">Excluir</button>
+        <button type="submit" id="botaoSalvar" class="botao botao-salvar">Salvar</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div class="fundo-modal" id="modalLista">
+  <div class="modal">
+    <h2>Compromissos do dia</h2>
+    <p class="subtitulo-modal" id="dataLista"></p>
+    <div class="lista-completa" id="listaCompleta"></div>
+    <div class="botoes">
+      <button type="button" class="botao botao-cancelar" onclick="fecharModal('modalLista')">Fechar</button>
+    </div>
+  </div>
+</div>
+
+<div class="fundo-modal" id="modalConfirmar">
+  <div class="modal">
+    <h2>Excluir compromisso?</h2>
+    <p class="confirmacao-texto">
+      Este compromisso será apagado definitivamente do Calendário Mãe Ophelia.
+      Esta ação não poderá ser desfeita.
+    </p>
+    <div class="botoes">
+      <button type="button" class="botao botao-cancelar" onclick="fecharModal('modalConfirmar')">Voltar</button>
+      <button type="button" id="confirmarExcluir" class="botao botao-excluir" onclick="excluirAtual()">Sim, excluir</button>
+    </div>
+    <div class="aviso" id="avisoExclusao"></div>
+  </div>
+</div>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
+import {
+  getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged
+} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
+import {
+  getFirestore, collection, query, where, orderBy, getDocs,
+  addDoc, updateDoc, deleteDoc, doc, serverTimestamp
+} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyBlwhDD0Q08wB01DVziP6eCxA97Qxajpzo",
+  authDomain: "calendario-mae-ophelia-2027.firebaseapp.com",
+  projectId: "calendario-mae-ophelia-2027",
+  storageBucket: "calendario-mae-ophelia-2027.firebasestorage.app",
+  messagingSenderId: "849223306115",
+  appId: "1:849223306115:web:3f7d7c601d4bea661ec4b6"
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
+const provedorGoogle = new GoogleAuthProvider();
+provedorGoogle.setCustomParameters({ prompt: "select_account" });
+
+const EMAIL_AUTORIZADO = "geradoregon@gmail.com";
+let usuarioAtual = null;
+
+const botaoEntrar = document.getElementById("entrarGoogle");
+const botaoSair = document.getElementById("sairGoogle");
+const estadoAcesso = document.getElementById("estadoAcesso");
+
+botaoEntrar.addEventListener("click", async () => {
+  botaoEntrar.disabled = true;
+  estadoAcesso.textContent = "Abrindo acesso Google...";
+  try {
+    await signInWithPopup(auth, provedorGoogle);
+  } catch (erro) {
+    estadoAcesso.textContent = "Não foi possível entrar: " + (erro.message || erro);
+    botaoEntrar.disabled = false;
+  }
+});
+
+botaoSair.addEventListener("click", async () => {
+  try {
+    await signOut(auth);
+  } catch (erro) {
+    estadoAcesso.textContent = "Não foi possível sair: " + (erro.message || erro);
+  }
+});
+
+onAuthStateChanged(auth, async (usuario) => {
+  if (!usuario) {
+    usuarioAtual = null;
+    botaoEntrar.style.display = "inline-block";
+    botaoEntrar.disabled = false;
+    botaoSair.style.display = "none";
+    estadoAcesso.textContent = "Entre para acessar sua agenda";
+    document.getElementById("calendario").innerHTML =
+      '<div class="carregando">Entre com sua conta Google autorizada para abrir o calendário.</div>';
+    return;
+  }
+
+  if ((usuario.email || "").toLowerCase() !== EMAIL_AUTORIZADO ||
+      usuario.emailVerified !== true) {
+    usuarioAtual = null;
+    estadoAcesso.textContent = "Conta não autorizada.";
+    await signOut(auth);
+    botaoEntrar.disabled = false;
+    return;
+  }
+
+  usuarioAtual = usuario;
+  botaoEntrar.style.display = "none";
+  botaoSair.style.display = "inline-block";
+  estadoAcesso.textContent = "Acesso: " + usuario.email;
+  carregarMes();
+});
+
+const NOMES_MESES = [
+  'Janeiro', 'Fevereiro', 'Março', 'Abril',
+  'Maio', 'Junho', 'Julho', 'Agosto',
+  'Setembro', 'Outubro', 'Novembro', 'Dezembro'
+];
+
+const DIAS_SEMANA = ['Dom', 'Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb'];
+
+const FERIADOS_2027 = {
+  '2027-01-01': {
+    nome: 'Confraternização Universal',
+    exibicao: 'Confraternização',
+    tipo: 'feriado'
+  },
+  '2027-01-20': {
+    nome: 'Dia de São Sebastião — Feriado Municipal',
+    exibicao: 'São Sebastião',
+    tipo: 'feriado'
+  },
+  '2027-02-08': {
+    nome: 'Carnaval — Ponto Facultativo',
+    exibicao: 'Carnaval',
+    tipo: 'ponto'
+  },
+  '2027-02-09': {
+    nome: 'Carnaval — Ponto Facultativo',
+    exibicao: 'Carnaval',
+    tipo: 'ponto'
+  },
+  '2027-02-10': {
+    nome: 'Quarta-feira de Cinzas — Ponto Facultativo até as 14h',
+    exibicao: 'Cinzas · até 14h',
+    tipo: 'ponto'
+  },
+  '2027-03-26': {
+    nome: 'Sexta-feira Santa / Paixão de Cristo — Feriado Municipal',
+    exibicao: 'Paixão de Cristo',
+    tipo: 'feriado'
+  },
+  '2027-04-21': {
+    nome: 'Tiradentes — Feriado Nacional',
+    exibicao: 'Tiradentes',
+    tipo: 'feriado'
+  },
+  '2027-05-01': {
+    nome: 'Dia do Trabalhador — Feriado Nacional',
+    exibicao: 'Dia do Trabalho',
+    tipo: 'feriado'
+  },
+  '2027-05-27': {
+    nome: 'Corpus Christi — Feriado Municipal e Ponto Facultativo',
+    exibicao: 'Corpus Christi',
+    tipo: 'feriado'
+  },
+  '2027-06-19': {
+    nome: 'Aniversário de Ribeirão Preto e Dia de Santa Juliana Falconieri — Feriado Municipal',
+    exibicao: 'Aniversário de Ribeirão',
+    tipo: 'feriado'
+  },
+  '2027-07-09': {
+    nome: 'Revolução Constitucionalista de 1932 — Feriado Estadual',
+    exibicao: 'Revolução de 1932',
+    tipo: 'feriado'
+  },
+  '2027-09-07': {
+    nome: 'Independência do Brasil — Feriado Nacional',
+    exibicao: 'Independência',
+    tipo: 'feriado'
+  },
+  '2027-10-12': {
+    nome: 'Nossa Senhora Aparecida — Feriado Nacional',
+    exibicao: 'N. Sra. Aparecida',
+    tipo: 'feriado'
+  },
+  '2027-11-02': {
+    nome: 'Finados — Feriado Nacional',
+    exibicao: 'Finados',
+    tipo: 'feriado'
+  },
+  '2027-11-15': {
+    nome: 'Proclamação da República — Feriado Nacional',
+    exibicao: 'Proclamação',
+    tipo: 'feriado'
+  },
+  '2027-11-20': {
+    nome: 'Dia Nacional de Zumbi e da Consciência Negra — Feriado Nacional',
+    exibicao: 'Consciência Negra',
+    tipo: 'feriado'
+  },
+  '2027-12-24': {
+    nome: 'Véspera de Natal — Ponto Facultativo após as 13h',
+    exibicao: 'Véspera de Natal · após 13h',
+    tipo: 'ponto'
+  },
+  '2027-12-25': {
+    nome: 'Natal — Feriado Nacional',
+    exibicao: 'Natal',
+    tipo: 'feriado'
+  }
+};
+
+let anoAtual = 2027;
+let mesAtual = 0;
+let eventosMes = [];
+let eventoEmEdicao = null;
+let bloqueado = false;
+
+function mudarMes(direcao) {
+  mesAtual += direcao;
+
+  if (mesAtual < 0) mesAtual = 11;
+  if (mesAtual > 11) mesAtual = 0;
+
+  carregarMes();
+}
+
+function carregarMes() {
+  document.getElementById('mesAno').textContent =
+    NOMES_MESES[mesAtual] + ' ' + anoAtual;
+
+  if (!usuarioAtual) {
+    document.getElementById('calendario').innerHTML =
+      '<div class="carregando">Entre com Google para carregar os compromissos.</div>';
+    return;
+  }
+
+  document.getElementById('calendario').innerHTML =
+    '<div class="carregando">Carregando compromissos...</div>';
+
+  const inicioMes = `${anoAtual}-${String(mesAtual + 1).padStart(2, '0')}-01T00:00`;
+  const proximoMes = mesAtual === 11
+    ? '2028-01-01T00:00'
+    : `${anoAtual}-${String(mesAtual + 2).padStart(2, '0')}-01T00:00`;
+
+  const consulta = query(
+    collection(db, 'eventos'),
+    where('inicio', '>=', inicioMes),
+    where('inicio', '<', proximoMes),
+    orderBy('inicio')
+  );
+
+  getDocs(consulta)
+    .then(snapshot => {
+      let contadorVivre = 0;
+
+      eventosMes = snapshot.docs
+        .map(documento => ({ id: documento.id, ...documento.data() }))
+        .sort((a, b) => a.inicio.localeCompare(b.inicio))
+        .map(evento => {
+          const ehVivre = /vivrê|vivre/i.test(evento.titulo || '');
+          if (ehVivre) contadorVivre++;
+          return {
+            ...evento,
+            vivreNumero: ehVivre ? contadorVivre : null
+          };
+        });
+
+      desenharCalendario();
+    })
+    .catch(mostrarErro);
+}
+
+function desenharCalendario() {
+  const calendario = document.getElementById('calendario');
+  calendario.innerHTML = '';
+
+  DIAS_SEMANA.forEach(nome => {
+    const cabecalho = document.createElement('div');
+    cabecalho.className = 'dia-semana';
+    cabecalho.textContent = nome;
+    calendario.appendChild(cabecalho);
+  });
+
+  const primeiroDia = new Date(anoAtual, mesAtual, 1).getDay();
+  const quantidadeDias = new Date(anoAtual, mesAtual + 1, 0).getDate();
+  const diasAnterior = new Date(anoAtual, mesAtual, 0).getDate();
+
+  const hoje = new Date();
+  const ehAnoAtual =
+    hoje.getFullYear() === anoAtual &&
+    hoje.getMonth() === mesAtual;
+
+  for (let i = 0; i < 42; i++) {
+    let numeroDia;
+    let data;
+    let foraMes = false;
+
+    if (i < primeiroDia) {
+      numeroDia = diasAnterior - primeiroDia + i + 1;
+      data = new Date(anoAtual, mesAtual - 1, numeroDia);
+      foraMes = true;
+    } else if (i >= primeiroDia + quantidadeDias) {
+      numeroDia = i - primeiroDia - quantidadeDias + 1;
+      data = new Date(anoAtual, mesAtual + 1, numeroDia);
+      foraMes = true;
+    } else {
+      numeroDia = i - primeiroDia + 1;
+      data = new Date(anoAtual, mesAtual, numeroDia);
+    }
+
+    const chaveData = dataChave(data);
+    const dia = document.createElement('div');
+    dia.className = 'dia';
+
+    if (i % 7 === 0 || i % 7 === 6) {
+      dia.classList.add('fim-semana');
+    }
+
+    if (foraMes) dia.classList.add('fora-mes');
+
+    if (ehAnoAtual && !foraMes && numeroDia === hoje.getDate()) {
+      dia.classList.add('hoje');
+    }
+
+    const conteudo = document.createElement('div');
+    conteudo.className = 'conteudo-dia';
+
+    const numero = document.createElement('div');
+    numero.className = 'numero';
+    numero.textContent = numeroDia;
+
+    const lista = document.createElement('div');
+    lista.className = 'lista-dia';
+
+    const marcacao = FERIADOS_2027[chaveData];
+
+    if (marcacao) {
+      const identificacao = document.createElement('div');
+
+      identificacao.className =
+        marcacao.tipo === 'ponto'
+          ? 'marcacao-ponto'
+          : 'marcacao-feriado';
+
+      identificacao.textContent = marcacao.exibicao;
+      identificacao.title = marcacao.nome;
+
+      lista.appendChild(identificacao);
+    }
+
+    const eventosDoDia = eventosMes
+      .filter(evento => evento.inicio.substring(0, 10) === chaveData)
+      .sort((a, b) => a.inicio.localeCompare(b.inicio));
+
+    if (eventosDoDia.length > 0) {
+      lista.appendChild(criarBotaoEvento(eventosDoDia[0]));
+
+      if (eventosDoDia.length > 1) {
+        const mais = document.createElement('button');
+        mais.type = 'button';
+        mais.className = 'mais';
+        mais.textContent = '+' + (eventosDoDia.length - 1) + ' mais';
+
+        mais.onclick = function(e) {
+          e.stopPropagation();
+          abrirListaDia(chaveData, eventosDoDia);
+        };
+
+        lista.appendChild(mais);
+      }
+    }
+
+    conteudo.appendChild(numero);
+    conteudo.appendChild(lista);
+    dia.appendChild(conteudo);
+
+    dia.onclick = function() {
+      abrirNovoEvento(chaveData);
+    };
+
+    calendario.appendChild(dia);
+  }
+}
+
+function criarBotaoEvento(evento) {
+  const botao = document.createElement('button');
+  botao.type = 'button';
+  botao.className = 'compromisso ' + classeCor(evento.titulo);
+
+  const partes = separarTitulo(evento.titulo);
+  const ehVivre = /vivrê|vivre/i.test(evento.titulo);
+
+  const hora = document.createElement('span');
+  hora.className = 'hora';
+  hora.textContent = evento.inicio.substring(11, 16);
+
+  const nome = document.createElement('span');
+  nome.className = 'nome';
+
+  nome.textContent = ehVivre
+    ? 'Vivrê (' + String(evento.vivreNumero).padStart(2, '0') + ')'
+    : partes.nome;
+
+  botao.appendChild(hora);
+  botao.appendChild(nome);
+
+  const detalhe = ehVivre
+    ? (partes.especialidade || 'Day Care')
+    : partes.especialidade;
+
+  if (detalhe) {
+    const especialidade = document.createElement('span');
+    especialidade.className = 'especialidade';
+    especialidade.textContent = detalhe;
+    botao.appendChild(especialidade);
+  }
+
+  botao.onclick = function(e) {
+    e.stopPropagation();
+    abrirEdicao(evento);
+  };
+
+  return botao;
+}
+
+function separarTitulo(titulo) {
+  const partes = titulo.split(' — ');
+
+  return {
+    nome: partes[0] || titulo,
+    especialidade: partes.slice(1).join(' — ')
+  };
+}
+
+function classeCor(titulo) {
+  const t = titulo.toLowerCase();
+
+  if (t.includes('rogéria') || t.includes('rogeria')) return 'cor-rogeria';
+  if (t.includes('juliana')) return 'cor-juliana';
+  if (t.includes('adriana')) return 'cor-adriana';
+  if (t.includes('kado')) return 'cor-kado';
+  if (t.includes('laís') || t.includes('lais')) return 'cor-lais';
+  if (t.includes('neusa')) return 'cor-neusa';
+  if (t.includes('débora') || t.includes('debora')) return 'cor-debora';
+  if (t.includes('exames')) return 'cor-exames';
+  if (t.includes('consulta médica') || t.includes('consulta medica')) return 'cor-consulta';
+  if (t.includes('vivrê') || t.includes('vivre')) return 'cor-vivre';
+
+  return 'cor-outros';
+}
+
+function dataChave(data) {
+  return data.getFullYear() + '-' +
+    String(data.getMonth() + 1).padStart(2, '0') + '-' +
+    String(data.getDate()).padStart(2, '0');
+}
+
+function formatarData(chave) {
+  const p = chave.split('-').map(Number);
+
+  return String(p[2]).padStart(2, '0') + '/' +
+    String(p[1]).padStart(2, '0') + '/' + p[0];
+}
+
+function abrirNovoEvento(data) {
+  eventoEmEdicao = null;
+
+  document.getElementById('formEvento').reset();
+  document.getElementById('tituloModal').textContent = 'Novo compromisso';
+  document.getElementById('dataModal').textContent = formatarData(data);
+  document.getElementById('dataEvento').value = data;
+  document.getElementById('botaoExcluir').style.display = 'none';
+  document.getElementById('botaoSalvar').textContent = 'Salvar';
+  document.getElementById('avisoEvento').textContent = '';
+
+  abrirModal('modalEvento');
+}
+
+function abrirEdicao(evento) {
+  eventoEmEdicao = evento;
+
+  document.getElementById('formEvento').reset();
+  document.getElementById('tituloModal').textContent = 'Alterar compromisso';
+  document.getElementById('dataModal').textContent =
+    formatarData(evento.inicio.substring(0, 10));
+
+  document.getElementById('dataEvento').value =
+    evento.inicio.substring(0, 10);
+
+  document.getElementById('horaEvento').value =
+    evento.inicio.substring(11, 16);
+
+  document.getElementById('observacoes').value =
+    evento.observacoes || '';
+
+  const seletor = document.getElementById('profissional');
+  const ehVivre = /vivrê|vivre/i.test(evento.titulo);
+
+  const opcaoExiste = Array.from(seletor.options)
+    .some(opcao => opcao.value === evento.titulo);
+
+  seletor.value = ehVivre
+    ? 'Vivrê'
+    : (opcaoExiste ? evento.titulo : '');
+
+  document.getElementById('botaoExcluir').style.display = 'block';
+  document.getElementById('botaoSalvar').textContent = 'Salvar alterações';
+  document.getElementById('avisoEvento').textContent = '';
+
+  abrirModal('modalEvento');
+}
+
+async function salvarFormulario(event) {
+  event.preventDefault();
+
+  if (bloqueado || !usuarioAtual) return;
+
+  const tituloSelecionado = document.getElementById('profissional').value;
+  const tituloFinal = tituloSelecionado === 'Vivrê'
+    ? 'Vivrê — Day Care'
+    : tituloSelecionado;
+
+  const dados = {
+    titulo: tituloFinal,
+    inicio: document.getElementById('dataEvento').value + 'T' +
+      document.getElementById('horaEvento').value,
+    observacoes: document.getElementById('observacoes').value.trim(),
+    atualizadoEm: serverTimestamp(),
+    usuarioEmail: usuarioAtual.email
+  };
+
+  if (!tituloSelecionado) {
+    document.getElementById('avisoEvento').textContent =
+      'Selecione um profissional ou atividade.';
+    return;
+  }
+
+  if (!dados.inicio || dados.inicio.length !== 16) {
+    document.getElementById('avisoEvento').textContent =
+      'Informe uma data e um horário válidos.';
+    return;
+  }
+
+  bloqueado = true;
+  const botao = document.getElementById('botaoSalvar');
+  botao.disabled = true;
+  botao.textContent = 'Salvando...';
+
+  try {
+    if (eventoEmEdicao) {
+      await updateDoc(doc(db, 'eventos', eventoEmEdicao.id), dados);
+    } else {
+      dados.criadoEm = serverTimestamp();
+      await addDoc(collection(db, 'eventos'), dados);
+    }
+
+    fecharModal('modalEvento');
+    await carregarMes();
+  } catch (erro) {
+    document.getElementById('avisoEvento').textContent =
+      erro.message || String(erro);
+  } finally {
+    bloqueado = false;
+    botao.disabled = false;
+    botao.textContent = eventoEmEdicao ? 'Salvar alterações' : 'Salvar';
+  }
+}
+
+function abrirListaDia(data, eventos) {
+  document.getElementById('dataLista').textContent = formatarData(data);
+
+  const lista = document.getElementById('listaCompleta');
+  lista.innerHTML = '';
+
+  eventos.forEach(evento => {
+    const item = document.createElement('button');
+    item.type = 'button';
+    item.className = 'item-completo ' + classeCor(evento.titulo);
+
+    const partes = separarTitulo(evento.titulo);
+    const ehVivre = /vivrê|vivre/i.test(evento.titulo);
+
+    const titulo = document.createElement('strong');
+
+    titulo.textContent =
+      evento.inicio.substring(11, 16) + ' · ' +
+      (ehVivre
+        ? 'Vivrê (' + String(evento.vivreNumero).padStart(2, '0') + ')'
+        : partes.nome);
+
+    item.appendChild(titulo);
+
+    const detalhe = ehVivre
+      ? (partes.especialidade || 'Day Care')
+      : partes.especialidade;
+
+    if (detalhe) {
+      const span = document.createElement('span');
+      span.textContent = detalhe;
+      item.appendChild(span);
+    }
+
+    if (evento.observacoes) {
+      const nota = document.createElement('span');
+      nota.textContent = evento.observacoes;
+      item.appendChild(nota);
+    }
+
+    item.onclick = function() {
+      fecharModal('modalLista');
+      abrirEdicao(evento);
+    };
+
+    lista.appendChild(item);
+  });
+
+  abrirModal('modalLista');
+}
+
+function pedirExclusao() {
+  document.getElementById('avisoExclusao').textContent = '';
+  abrirModal('modalConfirmar');
+}
+
+async function excluirAtual() {
+  if (!eventoEmEdicao || bloqueado || !usuarioAtual) return;
+
+  bloqueado = true;
+  const botao = document.getElementById('confirmarExcluir');
+  botao.disabled = true;
+  botao.textContent = 'Excluindo...';
+
+  try {
+    await deleteDoc(doc(db, 'eventos', eventoEmEdicao.id));
+    fecharModal('modalConfirmar');
+    fecharModal('modalEvento');
+    eventoEmEdicao = null;
+    await carregarMes();
+  } catch (erro) {
+    document.getElementById('avisoExclusao').textContent =
+      erro.message || String(erro);
+  } finally {
+    bloqueado = false;
+    botao.disabled = false;
+    botao.textContent = 'Sim, excluir';
+  }
+}
+
+function abrirModal(id) {
+  document.getElementById(id).classList.add('aberto');
+}
+
+function fecharModal(id) {
+  document.getElementById(id).classList.remove('aberto');
+}
+
+function mostrarErro(erro) {
+  const calendario = document.getElementById('calendario');
+  calendario.innerHTML = '';
+  const mensagem = document.createElement('div');
+  mensagem.className = 'carregando';
+  mensagem.textContent = 'Não foi possível carregar a agenda. ' +
+    (erro.message || String(erro));
+  calendario.appendChild(mensagem);
+}
+
+// Mantém disponíveis os comandos chamados pelos botões e formulários do HTML.
+window.mudarMes = mudarMes;
+window.salvarFormulario = salvarFormulario;
+window.fecharModal = fecharModal;
+window.pedirExclusao = pedirExclusao;
+window.excluirAtual = excluirAtual;
+</script>
+</body>
+</html>
